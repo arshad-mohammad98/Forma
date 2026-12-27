@@ -1,0 +1,37 @@
+:root {
+  /* Core Surfaces */
+  --color-bg-main: #fafaf8;
+  --color-bg-sidebar: #f2f2ef;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle-hover: #eaeae5;
+
+  /* Typography Ink */
+  --color-text-primary: #242522;
+  --color-text-secondary: #6b6d68;
+
+  /* Interactive Accent */
+  --color-accent-primary: #3459b7;
+  --color-accent-primary-hover: #2a4999;
+
+  /* Semantic Status */
+  --color-status-completed: #397354;
+  --color-status-pending: #996515;
+  --color-status-overdue: #b2473e;
+
+  /* Borders & Focus */
+  --color-border: #e5e5e0;
+  --color-border-strong: #c9c9c2;
+
+  /* Typography Families */
+  --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing & Radii (4px base unit) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
