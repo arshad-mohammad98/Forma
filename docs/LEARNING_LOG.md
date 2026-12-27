@@ -32,4 +32,11 @@ A running engineering journal documenting technologies, tooling patterns, and ar
 
 7. **System & Database Architecture Foundations**
    - Designed normalized PostgreSQL entity boundaries separating physical `files` from logical `resources`, `resource_locations`, and `goal_resources` so files attach to multiple folders and goals without blob duplication.
-   - Consolidated reading and video progress into `resource_progress` and designed DAG cycle-prevention and RLS ownership strategies ahead of Phase 1 implementation.
+   - Consolidated reading and video progress into `resource_progress` and designed DAG cycle-prevention and RLS ownership strategies ahead of Phase 2 database implementation.
+
+---
+
+## Phase 0.5 — Foundation Verification & Roadmap Alignment (2026-12-27)
+
+- Verified remote synchronization (`origin/main`) and audited all transitive `engines.node` requirements in `package-lock.json` against Node `v22.16.0` and official Node.js LTS timelines.
+- Expanded `docs/DEVELOPMENT_ROADMAP.md` to the full 21-phase sequence (Phases 0–20) and aligned cross-document phase references across `docs/`, `.env.example`, and the Phase 0 verification shell.

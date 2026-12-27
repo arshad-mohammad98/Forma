@@ -45,8 +45,8 @@ const FOUNDATION_CHECKS: readonly FoundationCheck[] = [
   },
   {
     id: 'phase-1-next',
-    label: 'Authentication, Settings & Learning Spaces',
-    detail: 'Scheduled next in Phase 1 after Phase 0 review and sign-off.',
+    label: 'Visual Identity, Design System & Navigation',
+    detail: 'Scheduled next in Phase 1 after Phase 0.5 verification and sign-off.',
     status: 'planned',
   },
 ];
@@ -88,6 +88,24 @@ const DESIGN_TOKENS: readonly DesignTokenEntry[] = [
   { token: '--color-border', hex: '#E5E5E0', role: 'Structural hairline borders' },
 ];
 
+interface TokenValueSwatchProps {
+  readonly token: string;
+  readonly hex: string;
+}
+
+function TokenValueSwatch({ token, hex }: TokenValueSwatchProps) {
+  return (
+    <span className="text-text-primary inline-flex shrink-0 items-center gap-1.5 font-mono text-xs whitespace-nowrap">
+      <span
+        className="border-border-strong inline-block h-3.5 w-3.5 shrink-0 rounded-[2px] border"
+        style={{ backgroundColor: `var(${token})` }}
+        aria-hidden="true"
+      />
+      {hex}
+    </span>
+  );
+}
+
 export function App() {
   const { appName, appEnv } = getClientEnv();
   const [activeNavId, setActiveNavId] = useState<string>('all');
@@ -114,7 +132,7 @@ export function App() {
         <p className="text-text-secondary mt-2 max-w-2xl text-sm leading-relaxed">
           Minimal application shell verifying TypeScript strict mode, Tailwind CSS utility mapping,
           local typography, responsive layout boundaries, and design token contrast before Phase 1
-          feature modules begin.
+          design system and navigation modules begin.
         </p>
       </header>
 
@@ -194,7 +212,25 @@ export function App() {
               <code className="text-text-secondary font-mono text-xs">src/styles/tokens.css</code>
             </div>
 
-            <div className="border-border bg-bg-surface overflow-x-auto rounded-[var(--radius-md)] border">
+            {/* Mobile stacked token list */}
+            <div className="border-border bg-bg-surface overflow-hidden rounded-[var(--radius-md)] border sm:hidden">
+              <ul className="divide-border divide-y">
+                {DESIGN_TOKENS.map((entry) => (
+                  <li key={entry.token} className="px-4 py-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <code className="text-text-primary min-w-0 font-mono text-xs break-all">
+                        {entry.token}
+                      </code>
+                      <TokenValueSwatch token={entry.token} hex={entry.hex} />
+                    </div>
+                    <p className="text-text-secondary mt-1 text-xs">{entry.role}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Tablet & desktop token table */}
+            <div className="border-border bg-bg-surface hidden overflow-x-auto rounded-[var(--radius-md)] border sm:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-border bg-bg-sidebar text-text-secondary border-b text-xs font-medium">
@@ -216,14 +252,7 @@ export function App() {
                         {entry.token}
                       </td>
                       <td className="px-4 py-2.5 whitespace-nowrap">
-                        <span className="text-text-primary inline-flex items-center gap-2 font-mono text-xs">
-                          <span
-                            className="border-border-strong inline-block h-3.5 w-3.5 shrink-0 rounded-[2px] border"
-                            style={{ backgroundColor: `var(${entry.token})` }}
-                            aria-hidden="true"
-                          />
-                          {entry.hex}
-                        </span>
+                        <TokenValueSwatch token={entry.token} hex={entry.hex} />
                       </td>
                       <td className="text-text-secondary px-4 py-2.5 text-xs">{entry.role}</td>
                     </tr>

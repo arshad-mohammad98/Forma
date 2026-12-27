@@ -1,6 +1,6 @@
 # System Architecture — Forma
 
-**Status:** Phase 0 Foundation Implemented; Phases 1–7 Architecture Planned  
+**Status:** Phase 0 Foundation Implemented; Phases 1–20 Architecture Planned  
 **Hosting & Runtime Budget:** ₹0 / month (Static SPA on Cloudflare Pages + Supabase Free Tier + User Google Drive)
 
 ---
@@ -55,12 +55,15 @@ Static assets deploy to **Cloudflare Pages** (unlimited bandwidth on the free ti
 
 To avoid premature bloat in Phase 0, feature libraries are installed strictly in the phase that introduces them:
 
-- **Phase 1:** `@supabase/supabase-js`, `react-router`, `@tanstack/react-query`, `react-hook-form`, `zod`
-- **Phase 2:** `dnd-kit`, `pdf-lib`, `tesseract.js`, lazy-loaded `opencv.js`
-- **Phase 4:** `@xyflow/react`, `@tiptap/react`, KaTeX
-- **Phase 5:** `pdfjs-dist`
-- **Phase 6:** `recharts`, FSRS scheduler
-- **Phase 7:** `dexie`, `vite-plugin-pwa`, Playwright E2E suite (or earlier as UI flows expand)
+- **Phase 1:** `react-router`
+- **Phase 2:** `@supabase/supabase-js`, `zod`
+- **Phase 3–4:** `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `dnd-kit`
+- **Phase 5:** `pdf-lib`, `tesseract.js`, lazy-loaded `opencv.js`
+- **Phase 8:** `pdfjs-dist`
+- **Phase 9:** `@tiptap/react`, KaTeX
+- **Phase 10:** `@xyflow/react`
+- **Phase 13–14:** `ts-fsrs` (or FSRS scheduler), `recharts`
+- **Phase 16–17:** `dexie`, `vite-plugin-pwa`, Playwright E2E suite
 
 ---
 
@@ -75,7 +78,7 @@ src/
     ui/         # Reusable, domain-agnostic primitives (e.g., Button, StatusTag)
     layout/     # Structural shell components (Header, navigation rail, containers)
     shared/     # Cross-feature composition components (created when needed)
-  features/     # Domain modules added incrementally across Phases 1-7
+  features/     # Domain modules added incrementally across Phases 1-20
   hooks/        # Shared reusable React hooks
   lib/          # External client adapters (Supabase, logger/config validation)
   styles/       # CSS custom properties (tokens.css) and global Tailwind setup (index.css)

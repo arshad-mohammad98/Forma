@@ -21,13 +21,13 @@
 - **Authentication:** Supabase Auth (email/password or magic link; optional Google OAuth only when user connects Google Drive).
 - **Database Isolation:** PostgreSQL Row-Level Security (RLS) enforced on every user table with `auth.uid() = user_id`. Even direct REST/PostgREST requests with the anon key cannot access another user's rows.
 - **Storage Isolation:** Private bucket policies restrict `INSERT`, `SELECT`, `UPDATE`, and `DELETE` to objects prefixed with the authenticated user's UID (`<user_id>/...`).
-- **Google Drive Scope Minimization:** When Module 04/16 Google Drive integration is added, request the narrowest appropriate Drive scope (`drive.file` so Forma accesses only files created or explicitly opened with Forma, avoiding broad read access to unrelated personal Drive files).
+- **Google Drive Scope Minimization:** When Google Drive integration is added (Phase 15), request the narrowest appropriate Drive scope (`drive.file` so Forma accesses only files created or explicitly opened with Forma, avoiding broad read access to unrelated personal Drive files).
 
 ---
 
 ## 3. Input Validation, Content Safety & XSS Prevention
 
-- **Schema Validation:** All user inputs and API payloads validated via strict `Zod` schemas before persistence (introduced in Phase 1+).
+- **Schema Validation:** All user inputs and API payloads validated via strict `Zod` schemas before persistence (introduced in Phase 2+).
 - **Safe Rendering:**
   - Never inject unsanitized HTML (`dangerouslySetInnerHTML`) from notes, clipped web pages, or imported Markdown.
   - Notes serialize via structured Tiptap JSON / safe Markdown rendering; external links validate `http:`/`https:` schemes (rejecting `javascript:` or `data:` URLs).

@@ -172,7 +172,7 @@ export function WorkspaceShell({
         <div className="border-border border-t px-2.5 pt-3">
           <div className="text-text-secondary flex items-center justify-between text-xs">
             <span>Phase</span>
-            <span className="text-text-primary font-mono">0 / 7</span>
+            <span className="text-text-primary font-mono">0 / 20</span>
           </div>
           <div className="text-text-secondary mt-1 flex items-center justify-between text-xs">
             <span>Environment</span>

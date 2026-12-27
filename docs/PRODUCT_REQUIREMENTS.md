@@ -43,7 +43,7 @@ Forma supports arbitrary user-created subjects and learning spaces without modif
 | Scope                                                                                             | Phase Status              |
 | ------------------------------------------------------------------------------------------------- | ------------------------- |
 | Project foundation, design tokens, strict TypeScript, testing/linting, minimal verification shell | **Implemented (Phase 0)** |
-| Modules 01–16 (Application features)                                                              | **Planned (Phases 1–7)**  |
+| Modules 01–16 (Application features)                                                              | **Planned (Phases 1–20)** |
 
 ---
 

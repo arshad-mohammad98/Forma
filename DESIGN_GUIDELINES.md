@@ -125,6 +125,7 @@ Every indicator in Forma must communicate real, actionable information:
 - **Completion:** use clean, accessible checkboxes (`<input type="checkbox">` or accessible button/checkbox primitives).
 - **Overdue tasks:** use a muted red (`#B2473E`) date/label paired with clear text.
 - **Resource types:** use consistent monochrome Lucide icons.
+- **Consistent icon sizing:** standardize icon dimensions across the interface (`14px` / `h-3.5 w-3.5` for inline metadata and status indicators, `16px` / `h-4 w-4` for buttons, menu triggers, and list controls, `20px` / `h-5 w-5` for primary navigation marks) with consistent stroke weight.
 - **Loading states:** use restrained neutral skeleton placeholders or subtle inline loading labels.
 - **Success feedback:** use temporary, unobtrusive inline feedback or quiet toasts without obstructing content.
 - **Clean corners:** do not attach decorative dots, badges, or ornaments to component corners.
