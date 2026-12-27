@@ -27,7 +27,7 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     groupLabel: 'Primary',
     icon: Home,
     description: 'Daily workspace overview and quick starting points.',
-    emptyNote: 'Your home workspace will assemble live plans, study progress, and revisions here.',
+    emptyNote: 'Your home workspace brings together pinned destinations and recent navigation.',
     contentWidth: 'wide',
     showInMobileBar: true,
   },
@@ -38,9 +38,8 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'primary',
     groupLabel: 'Primary',
     icon: Inbox,
-    description: 'Uncategorised quick capture for ideas, links, files, and voice notes.',
-    emptyNote:
-      'Quick capture and duplicate-checked inbox items will live here once capture storage is connected.',
+    description: 'Quick capture for uncategorised thoughts, links, and files.',
+    emptyNote: 'Your inbox is clear. Capture quick thoughts, links, and incoming ideas here.',
     contentWidth: 'reading',
     showInMobileBar: true,
   },
@@ -51,8 +50,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'primary',
     groupLabel: 'Primary',
     icon: Sun,
-    description: 'Focused view of today’s scheduled tasks, deadlines, and due reviews.',
-    emptyNote: 'Daily tasks, study blocks, and due revisions will appear here automatically.',
+    description: 'Tasks, study blocks, and reviews scheduled for today.',
+    emptyNote:
+      'Nothing is scheduled for today yet. Planned study blocks and due tasks will appear here.',
     contentWidth: 'reading',
   },
   {
@@ -62,9 +62,8 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'primary',
     groupLabel: 'Primary',
     icon: Calendar,
-    description: 'Daily, weekly, and monthly study planner respecting available hours.',
-    emptyNote:
-      'Time-blocked study sessions, deadline milestones, and calendar exports will live here.',
+    description: 'Daily, weekly, and monthly study planner.',
+    emptyNote: 'No study sessions scheduled yet. Plan upcoming sessions and deadlines here.',
     contentWidth: 'wide',
   },
   {
@@ -74,9 +73,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'learning',
     groupLabel: 'Learning',
     icon: Layers,
-    description: 'Custom subject workspaces and nested topics across every area of study.',
+    description: 'Subject workspaces and nested topics across your areas of study.',
     emptyNote:
-      'Create and organise custom learning spaces and nested topics once database persistence is active.',
+      'No learning spaces created yet. Organise subjects, nested topics, and study areas here.',
     contentWidth: 'wide',
   },
   {
@@ -86,9 +85,8 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'learning',
     groupLabel: 'Learning',
     icon: Target,
-    description: 'Short-term and long-term learning targets, milestones, and proof of learning.',
-    emptyNote:
-      'Measurable goals, milestones, recurring tasks, and dependency checks will live here.',
+    description: 'Learning targets, milestones, and deadlines.',
+    emptyNote: 'No learning goals set yet. Define clear targets, milestones, and deadlines here.',
     contentWidth: 'wide',
   },
   {
@@ -98,9 +96,8 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'learning',
     groupLabel: 'Learning',
     icon: GitBranch,
-    description: 'Node-based prerequisite paths with checklist and timeline views.',
-    emptyNote:
-      'Interactive node canvases and structured learning paths will be built here in a later phase.',
+    description: 'Prerequisite learning paths with checklist and timeline views.',
+    emptyNote: 'No roadmaps created yet. Map prerequisites, milestones, and study sequences here.',
     contentWidth: 'wide',
   },
   {
@@ -110,9 +107,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'knowledge',
     groupLabel: 'Knowledge',
     icon: Library,
-    description: 'Unified catalogue of PDFs, links, videos, books, repositories, and courses.',
+    description: 'Saved books, PDFs, videos, websites, repositories, and courses.',
     emptyNote:
-      'Saved websites, books, YouTube playlists, repositories, and attached files will appear here.',
+      'Your library is empty. Saved books, videos, links, and study materials will appear here.',
     contentWidth: 'wide',
     showInMobileBar: true,
   },
@@ -123,10 +120,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'knowledge',
     groupLabel: 'Knowledge',
     icon: Folder,
-    description:
-      'Hierarchical file management with future mobile camera and document scan capture.',
+    description: 'Hierarchical folders for lecture notes, documents, and scans.',
     emptyNote:
-      'Nested folders, private storage uploads, and direct mobile photo/document capture will live here.',
+      'No folders created yet. Organise lecture notes, scanned pages, and files into folders here.',
     contentWidth: 'wide',
     showInMobileBar: true,
   },
@@ -137,9 +133,8 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'knowledge',
     groupLabel: 'Knowledge',
     icon: FileText,
-    description: 'Long-form Markdown notes with code blocks, math equations, and backlinks.',
-    emptyNote:
-      'Rich-text and Markdown notes with internal links, snapshots, and export will live here.',
+    description: 'Markdown notes with code blocks, equations, and backlinks.',
+    emptyNote: 'No notes written yet. Draft structured study notes, snippets, and outlines here.',
     contentWidth: 'reading',
   },
   {
@@ -149,9 +144,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'knowledge',
     groupLabel: 'Knowledge',
     icon: SquareStack,
-    description: 'Decks and active-recall cards linked to your notes, spaces, and resources.',
+    description: 'Active-recall decks linked to your notes and subjects.',
     emptyNote:
-      'Create, tag, and organise flashcard decks across subjects once storage is connected.',
+      'No flashcard decks created yet. Build study cards linked to your topics and notes here.',
     contentWidth: 'reading',
   },
   {
@@ -161,8 +156,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'productivity',
     groupLabel: 'Productivity',
     icon: Timer,
-    description: 'Pomodoro, custom timer, and stopwatch sessions with study reflections.',
-    emptyNote: 'Distraction-free focus timers and logged study session notes will appear here.',
+    description: 'Pomodoro, custom timer, and stopwatch study sessions.',
+    emptyNote:
+      'No focus sessions recorded yet. Start timed study sessions and log reflections here.',
     contentWidth: 'reading',
   },
   {
@@ -172,8 +168,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'productivity',
     groupLabel: 'Productivity',
     icon: RotateCw,
-    description: 'Daily spaced-repetition review queue and weak-topic tracking.',
-    emptyNote: 'Your daily spaced-repetition queue and retention history will run here.',
+    description: 'Daily spaced-repetition review queue and retention tracking.',
+    emptyNote:
+      'No revisions due right now. Cards scheduled for spaced repetition will appear here.',
     contentWidth: 'reading',
   },
   {
@@ -183,9 +180,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'productivity',
     groupLabel: 'Productivity',
     icon: BarChart3,
-    description: 'Study hours, activity heatmaps, completion trends, and time comparisons.',
+    description: 'Study hours, activity trends, and subject distribution.',
     emptyNote:
-      'Activity charts computed strictly from logged study sessions and reviews will appear here.',
+      'No study activity recorded yet. Trends and study hours will reflect logged sessions here.',
     contentWidth: 'wide',
   },
   {
@@ -195,9 +192,9 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'bottom',
     groupLabel: 'Workspace',
     icon: Settings,
-    description: 'Account preferences, time zone, daily study targets, and full data export.',
+    description: 'Time zone, study targets, preferences, and data export.',
     emptyNote:
-      'Workspace configuration, storage usage visibility, and backup exports will live here.',
+      'Workspace preferences, study targets, and full data export options will appear here.',
     contentWidth: 'reading',
   },
   {
@@ -207,8 +204,8 @@ export const WORKSPACE_ROUTES: readonly WorkspaceRouteItem[] = [
     group: 'bottom',
     groupLabel: 'Workspace',
     icon: Trash2,
-    description: 'Recover soft-deleted folders, notes, resources, and goals.',
-    emptyNote: 'Soft-deleted items awaiting restoration or permanent cleanup will appear here.',
+    description: 'Recover deleted folders, notes, resources, and goals.',
+    emptyNote: 'Trash is empty. Recently deleted items will remain recoverable here.',
     contentWidth: 'reading',
   },
 ];
@@ -229,4 +226,8 @@ export const MOBILE_BAR_ROUTES: readonly WorkspaceRouteItem[] = WORKSPACE_ROUTES
 
 export function findRouteByPath(pathname: string): WorkspaceRouteItem | undefined {
   return WORKSPACE_ROUTES.find((route) => route.path === pathname);
+}
+
+export function findRouteById(id: string): WorkspaceRouteItem | undefined {
+  return WORKSPACE_ROUTES.find((route) => route.id === id);
 }

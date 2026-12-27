@@ -20,7 +20,7 @@ function SidebarNavGroup({ label, items, collapsed, onHoverCollapsedItem }: Side
   return (
     <div>
       {!collapsed && label ? (
-        <p className="text-text-secondary px-2.5 pt-4 pb-1 text-xs font-medium">{label}</p>
+        <p className="text-text-secondary px-2.5 pt-3.5 pb-1 text-xs font-medium">{label}</p>
       ) : null}
       <ul className="space-y-0.5">
         {items.map((item) => {
@@ -55,8 +55,8 @@ function SidebarNavGroup({ label, items, collapsed, onHoverCollapsedItem }: Side
                 onBlur={() => onHoverCollapsedItem(null)}
                 className={({ isActive }) =>
                   cn(
-                    'group focus-visible:ring-accent-primary flex items-center rounded-[var(--radius-md)] text-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none',
-                    collapsed ? 'mx-auto h-9 w-10 justify-center' : 'gap-2.5 px-2.5 py-1.5',
+                    'group focus-visible:ring-accent-primary flex h-9 items-center rounded-[var(--radius-md)] text-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none',
+                    collapsed ? 'mx-auto w-10 justify-center' : 'gap-3 px-2.5',
                     isActive
                       ? 'bg-nav-selected text-text-primary font-medium'
                       : 'text-text-secondary hover:bg-bg-hover hover:text-text-primary',
@@ -67,12 +67,12 @@ function SidebarNavGroup({ label, items, collapsed, onHoverCollapsedItem }: Side
                   <>
                     <Icon
                       className={cn(
-                        'h-4 w-4 shrink-0 transition-colors duration-150',
+                        'h-[17px] w-[17px] shrink-0 transition-colors duration-150',
                         isActive
                           ? 'text-accent-primary'
                           : 'text-text-secondary group-hover:text-text-primary',
                       )}
-                      strokeWidth={1.75}
+                      strokeWidth={1.65}
                       aria-hidden="true"
                     />
                     {!collapsed ? <span className="truncate">{item.label}</span> : null}
@@ -117,7 +117,10 @@ export function SidebarNavigation({
         onScroll={() => {
           if (tooltip) setTooltip(null);
         }}
-        className={cn('flex-1 overflow-y-auto px-2.5 py-2', collapsed ? 'space-y-3' : 'space-y-1')}
+        className={cn(
+          'flex-1 overflow-y-auto px-2.5 py-2',
+          collapsed ? 'space-y-2' : 'space-y-0.5',
+        )}
       >
         <nav aria-label="Workspace navigation">
           {sections.map((section, index) => {
@@ -126,7 +129,7 @@ export function SidebarNavigation({
               <div
                 key={section.id}
                 className={cn(
-                  collapsed && index > 0 ? 'border-border/80 mt-2.5 border-t pt-2.5' : undefined,
+                  collapsed && index > 0 ? 'border-border/70 mt-2 border-t pt-2' : undefined,
                 )}
               >
                 <SidebarNavGroup

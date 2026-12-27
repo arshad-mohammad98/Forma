@@ -57,3 +57,20 @@ A running engineering journal documenting technologies, tooling patterns, and ar
 3. **Persistent Desktop & Independent Mobile Layout Architecture**
    - Implemented an expandable/collapsible desktop sidebar (`240px` / `64px`) backed by a safe `localStorage` hook (`useLocalStorageBoolean`), paired with a separate mobile sticky header, `5`-slot fixed bottom bar (`Home`, `Inbox`, `Library`, `Folders`, `More`), and accessible modal `MobileDrawer`.
    - Built `NavigationSearch` (`Ctrl + K` / `Cmd + K`) using accessible `role="dialog"` / `role="combobox"` semantics, `Escape` closing, and explicit `ref`-based focus restoration.
+
+---
+
+## Phase 1B — Product Design Refinement, Components & Interaction System (2026-12-28)
+
+### Technologies & Patterns Introduced
+
+1. **Reusable UI Primitive Library (`src/components/ui/`)**
+   - Implemented accessible native-HTML-first primitives: `Button`, `TextField`, `Textarea`, `Checkbox` (with `indeterminate` DOM sync), `LinearProgress` (`role="progressbar"`), `Dialog`, `Sheet`, `Toast` (`aria-live`), `Skeleton`, `EmptyState`, and `ErrorState`.
+   - Built a shared `useModalOverlay` hook managing an active overlay stack so only the topmost dialog/sheet handles `Escape`, alongside `Tab`/`Shift+Tab` focus trapping, body scroll locking, and focus restoration.
+
+2. **React Error Boundary (`src/components/shared/ErrorBoundary.tsx`)**
+   - Implemented a route-aware class `ErrorBoundary` wrapping `Outlet` so unexpected view rendering failures remain contained inside the workspace shell with clean recovery actions and zero raw stack traces in UI.
+
+3. **Real Local Navigation History, Pinned Destinations & Search Ranking**
+   - Added `src/lib/storage.ts` (corrupted-JSON safe wrappers + account-scoped key builders), `useNavigationHistory` (deduplicated, ordered, capped at 5 eligible routes), `usePinnedDestinations`, and multi-tier `rankWorkspaceRoutes` for predictable `Ctrl + K` command-palette ranking.
+   - Replaced Phase 1A placeholder documentation on `HomePage` with a time-aware greeting (`Good morning` / `Good afternoon` / `Good evening`), local date, quick shortcuts, real recent visits, and pinned routes.

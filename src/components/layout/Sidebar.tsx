@@ -24,9 +24,9 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
     >
       <div
         className={cn(
-          'border-border/70 shrink-0 border-b px-3',
+          'shrink-0 px-3',
           collapsed
-            ? 'flex flex-col items-center gap-2 py-3'
+            ? 'flex flex-col items-center gap-2 pt-3.5 pb-2'
             : 'flex h-12 items-center justify-between gap-2',
         )}
       >
@@ -35,7 +35,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
           aria-label="Forma Home"
           className="focus-visible:ring-accent-primary rounded-[var(--radius-sm)] px-1 py-1 focus-visible:ring-2 focus-visible:outline-none"
         >
-          {collapsed ? <FormaMark size={22} /> : <FormaLogo markSize={22} />}
+          {collapsed ? <FormaMark size={24} /> : <FormaLogo markSize={24} />}
         </Link>
 
         <button
@@ -47,9 +47,9 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
           className="text-text-secondary hover:bg-bg-hover hover:text-text-primary focus-visible:ring-accent-primary inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none"
         >
           {collapsed ? (
-            <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <PanelLeftOpen className="h-[17px] w-[17px]" strokeWidth={1.65} aria-hidden="true" />
           ) : (
-            <PanelLeftClose className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <PanelLeftClose className="h-[17px] w-[17px]" strokeWidth={1.65} aria-hidden="true" />
           )}
         </button>
       </div>
