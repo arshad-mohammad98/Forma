@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>
+    .forma-ink {
+      fill: #222320;
+    }
+    .forma-fold {
+      fill: #3459b7;
+    }
+    @media (prefers-color-scheme: dark) {
+      .forma-ink {
+        fill: #fcfcfa;
+      }
+      .forma-fold {
+        fill: #6b8ee6;
+      }
+    }
+  </style>
+  <path class="forma-ink" d="M4.5 3.5H19.5L17.1 7.3H8.3V20.5H4.5V3.5Z" />
+  <path class="forma-fold" d="M10.1 10.6H17.1L14.9 14.2H10.1V10.6Z" />
+</svg>

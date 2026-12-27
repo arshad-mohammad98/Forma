@@ -40,3 +40,20 @@ A running engineering journal documenting technologies, tooling patterns, and ar
 
 - Verified remote synchronization (`origin/main`) and audited all transitive `engines.node` requirements in `package-lock.json` against Node `v22.16.0` and official Node.js LTS timelines.
 - Expanded `docs/DEVELOPMENT_ROADMAP.md` to the full 21-phase sequence (Phases 0–20) and aligned cross-document phase references across `docs/`, `.env.example`, and the Phase 0 verification shell.
+
+---
+
+## Phase 1A — Visual Identity and Application Layout (2026-12-28)
+
+### Technologies & Patterns Introduced
+
+1. **React Router (`react-router` 7.18.8)**
+   - Configured declarative nested routes (`BrowserRouter`, `Routes`, `Route`, `Outlet`) so the persistent `AppShell` mounts once while child route pages swap cleanly and browser Back/Forward history works natively.
+   - Separated `<AppRoutes />` from `<BrowserRouter>` so Vitest component tests can wrap `<AppRoutes />` in `<MemoryRouter>` cleanly.
+
+2. **Original Geometric SVG Mark & Adaptive Favicon (`FormaMark`, `public/favicon.svg`)**
+   - Built a two-path geometric folded-paper `F` silhouette on a `24x24` coordinate grid using negative space instead of shadows, gradients, or rounded-square frames, paired with `prefers-color-scheme: dark` adaptation inside `public/favicon.svg`.
+
+3. **Persistent Desktop & Independent Mobile Layout Architecture**
+   - Implemented an expandable/collapsible desktop sidebar (`240px` / `64px`) backed by a safe `localStorage` hook (`useLocalStorageBoolean`), paired with a separate mobile sticky header, `5`-slot fixed bottom bar (`Home`, `Inbox`, `Library`, `Folders`, `More`), and accessible modal `MobileDrawer`.
+   - Built `NavigationSearch` (`Ctrl + K` / `Cmd + K`) using accessible `role="dialog"` / `role="combobox"` semantics, `Escape` closing, and explicit `ref`-based focus restoration.

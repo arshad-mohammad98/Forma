@@ -25,36 +25,38 @@ Forma has its own original visual identity: warm paper-like neutral canvas, cris
 
 ## 2. Light Theme Colour System
 
-### Initial Design Tokens
+### Light Theme Colour Tokens
 
-| Token              | CSS Variable               | Hex       | Role                                                       |
-| ------------------ | -------------------------- | --------- | ---------------------------------------------------------- |
-| Main background    | `--color-bg-main`          | `#FAFAF8` | Primary workspace canvas                                   |
-| Sidebar background | `--color-bg-sidebar`       | `#F2F2EF` | Navigation rail & secondary panels                         |
-| Surface            | `--color-bg-surface`       | `#FFFFFF` | Elevated sheets, popovers, primary inputs, focused panels  |
-| Primary text       | `--color-text-primary`     | `#242522` | Headings, body copy, primary labels                        |
-| Secondary text     | `--color-text-secondary`   | `#6B6D68` | Metadata, timestamps, muted descriptions                   |
-| Primary accent     | `--color-accent-primary`   | `#3459B7` | Primary actions, active focus rings, selected links        |
-| Completed          | `--color-status-completed` | `#397354` | Completed goals, finished items, positive status           |
-| Pending            | `--color-status-pending`   | `#996515` | Due soon, in-review, pending reminders                     |
-| Overdue            | `--color-status-overdue`   | `#B2473E` | Overdue deadlines, validation errors, destructive warnings |
-| Borders            | `--color-border`           | `#E5E5E0` | Hairline dividers, structural boundaries                   |
+| Token                | CSS Variable               | Hex       | Role                                                       |
+| -------------------- | -------------------------- | --------- | ---------------------------------------------------------- |
+| Workspace background | `--color-bg-main`          | `#FCFCFA` | Primary workspace canvas                                   |
+| Sidebar background   | `--color-bg-sidebar`       | `#F3F3F0` | Navigation rail & secondary panels                         |
+| Raised surface       | `--color-bg-surface`       | `#FFFFFF` | Elevated sheets, popovers, primary inputs, focused panels  |
+| Hover background     | `--color-bg-hover`         | `#EBECE8` | Subtle neutral interactive hover state                     |
+| Selected navigation  | `--color-nav-selected`     | `#E6EAF5` | Active navigation background tint                          |
+| Primary text         | `--color-text-primary`     | `#222320` | Headings, body copy, primary labels                        |
+| Secondary text       | `--color-text-secondary`   | `#656761` | Metadata, timestamps, muted descriptions                   |
+| Primary accent       | `--color-accent-primary`   | `#3459B7` | Primary actions, active focus rings, selected icons        |
+| Completed            | `--color-status-completed` | `#397354` | Completed goals, finished items, positive status           |
+| Pending              | `--color-status-pending`   | `#996515` | Due soon, in-review, pending reminders                     |
+| Overdue              | `--color-status-overdue`   | `#B2473E` | Overdue deadlines, validation errors, destructive warnings |
+| Divider / Borders    | `--color-border`           | `#E5E6E1` | Hairline dividers, structural boundaries                   |
 
 ### Contrast & Accessibility Validation Notes
 
 All foreground/background pairings must meet WCAG 2.1 AA contrast (`>= 4.5:1` for normal text, `>= 3:1` for large text and non-text UI indicators):
 
-- `#242522` on `#FFFFFF`, `#FAFAF8`, and `#F2F2EF` exceeds `13:1` (WCAG AAA).
-- `#6B6D68` on `#FFFFFF` and `#FAFAF8` exceeds `5.0:1` (WCAG AA); on `#F2F2EF` it exceeds `4.6:1` (WCAG AA).
-- `#3459B7` on `#FFFFFF` and `#FAFAF8` exceeds `6.1:1`, and `#FFFFFF` text on `#3459B7` exceeds `6.4:1` (WCAG AA).
-- `#397354` and `#B2473E` exceed `4.8:1` across `#FFFFFF`, `#FAFAF8`, and `#F2F2EF`.
-- `#996515` exceeds `4.7:1` on `#FFFFFF` and `#FAFAF8`. When rendering pending text directly on `#F2F2EF`, darken slightly (e.g., `#875811`) or place it inside a `#FFFFFF` surface so contrast remains comfortably above `4.5:1`.
-- `#E5E5E0` is intended for hairline structural dividers. Interactive form controls and focus states must use darker border tokens or `#3459B7` focus rings so interactive boundaries remain clearly perceptible (`>= 3:1`).
+- `#222320` exceeds `13:1` across `#FFFFFF`, `#FCFCFA`, `#F3F3F0`, `#EBECE8`, and `#E6EAF5` (WCAG AAA).
+- `#656761` exceeds `4.7:1` across `#FFFFFF` (`5.73:1`), `#FCFCFA` (`5.58:1`), `#F3F3F0` (`5.15:1`), `#EBECE8` (`4.83:1`), and `#E6EAF5` (`4.76:1`) (WCAG AA).
+- `#3459B7` exceeds `5.3:1` across `#FFFFFF` (`6.44:1`), `#FCFCFA` (`6.27:1`), `#F3F3F0` (`5.80:1`), and `#E6EAF5` (`5.36:1`), and `#FFFFFF` text on `#3459B7` is `6.44:1` (WCAG AA).
+- `#397354` and `#B2473E` exceed `4.5:1` across all workspace, sidebar, hover, and selected surfaces.
+- `#996515` passes AA on `#FFFFFF` (`4.97:1`) and `#FCFCFA` (`4.84:1`). When rendering pending text directly on `#F3F3F0`, darken slightly (e.g., `#875811`) or place it inside a `#FFFFFF` surface so contrast remains comfortably above `4.5:1`.
+- `#E5E6E1` is intended for hairline structural dividers. Interactive form controls and focus states must use darker border tokens or `#3459B7` focus rings so interactive boundaries remain clearly perceptible (`>= 3:1`).
 - Never rely on colour alone to communicate meaning — pair semantic colours with text labels, icons, or structural cues.
 
 ### Colour Usage Rules
 
-- Maintain predominantly neutral surfaces (`#FAFAF8`, `#F2F2EF`, `#FFFFFF`).
+- Maintain predominantly neutral surfaces (`#FCFCFA`, `#F3F3F0`, `#FFFFFF`).
 - Use `--color-accent-primary` (`#3459B7`) selectively for high-signal interactive actions and focus indicators.
 - Use semantic colours (`completed`, `pending`, `overdue`) only when communicating real state.
 - Do not assign a different bright colour to every section, subject, or module.

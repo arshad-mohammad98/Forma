@@ -8,7 +8,8 @@
   --color-bg-main: var(--color-bg-main);
   --color-bg-sidebar: var(--color-bg-sidebar);
   --color-bg-surface: var(--color-bg-surface);
-  --color-bg-subtle-hover: var(--color-bg-subtle-hover);
+  --color-bg-hover: var(--color-bg-hover);
+  --color-nav-selected: var(--color-nav-selected);
 
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);

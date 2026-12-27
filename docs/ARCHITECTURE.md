@@ -1,6 +1,6 @@
 # System Architecture — Forma
 
-**Status:** Phase 0 Foundation Implemented; Phases 1–20 Architecture Planned  
+**Status:** Phase 0 & Phase 1A Layout Implemented; Phases 1B–20 Architecture Planned  
 **Hosting & Runtime Budget:** ₹0 / month (Static SPA on Cloudflare Pages + Supabase Free Tier + User Google Drive)
 
 ---
@@ -42,7 +42,8 @@ Static assets deploy to **Cloudflare Pages** (unlimited bandwidth on the free ti
 
 | Package Group                             | Version Strategy             | Role                                                           | Compatibility Decision                                                                                                                                                  |
 | ----------------------------------------- | ---------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `react`, `react-dom`                      | `^19.3.1`                    | UI runtime                                                     | Verified compatible with `@testing-library/react@16.3.3`, `lucide-react@1.96.0`, and planned Phase 1+ libraries (`react-router@8`, `@tiptap/react@3`, `@xyflow/react`). |
+| `react`, `react-dom`                      | `^19.3.1`                    | UI runtime                                                     | Verified compatible with `@testing-library/react@16.3.3`, `lucide-react@1.96.0`, `react-router@7.18.8`, and planned libraries (`@tiptap/react@3`, `@xyflow/react`).     |
+| `react-router`                            | `^7.18.8`                    | Client-side routing                                            | Installed in Phase 1A; supports React 19 nested `Outlet` layouts and declarative route matching.                                                                        |
 | `vite`, `@vitejs/plugin-react`            | `^8.4.6`, `^6.4.0`           | Dev server & bundler                                           | Native ESM dev server with fast HMR; plugin v6 matches Vite 8.                                                                                                          |
 | `typescript`                              | `~6.0.3`                     | Static type checker                                            | **Pinned below 6.1** instead of `7.1.2` because `typescript-eslint@8.77.0` requires `typescript >=4.8.4 <6.1.0`. Enables strict checking with clean ESLint integration. |
 | `tailwindcss`, `@tailwindcss/vite`        | `^4.3.5`                     | Utility CSS engine                                             | Tailwind v4 integrates directly as a Vite plugin and maps `@theme` tokens cleanly to CSS custom properties in `src/styles/tokens.css`.                                  |
@@ -55,7 +56,6 @@ Static assets deploy to **Cloudflare Pages** (unlimited bandwidth on the free ti
 
 To avoid premature bloat in Phase 0, feature libraries are installed strictly in the phase that introduces them:
 
-- **Phase 1:** `react-router`
 - **Phase 2:** `@supabase/supabase-js`, `zod`
 - **Phase 3–4:** `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `dnd-kit`
 - **Phase 5:** `pdf-lib`, `tesseract.js`, lazy-loaded `opencv.js`
@@ -81,6 +81,7 @@ src/
   features/     # Domain modules added incrementally across Phases 1-20
   hooks/        # Shared reusable React hooks
   lib/          # External client adapters (Supabase, logger/config validation)
+  pages/        # Route-level page components rendered inside AppShell Outlet
   styles/       # CSS custom properties (tokens.css) and global Tailwind setup (index.css)
   types/        # Shared TypeScript interfaces and domain contracts
   utils/        # Pure helper functions (formatting, validation, class merging)
