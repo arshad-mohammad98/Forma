@@ -1,0 +1,2 @@
+-- Forma local database seed file (Phase 2A structure placeholder).
+-- Tables and initial seed records will be added after schema migrations are introduced in Phase 2B+.

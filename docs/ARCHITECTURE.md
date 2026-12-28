@@ -1,7 +1,7 @@
 # System Architecture — Forma
 
-**Status:** Phase 0 & Phase 1A Layout Implemented; Phases 1B–20 Architecture Planned  
-**Hosting & Runtime Budget:** ₹0 / month (Static SPA on Cloudflare Pages + Supabase Free Tier + User Google Drive)
+**Status:** Phase 1C Frontend Foundation Complete & Phase 2A Local CLI Initialised; Phases 2B–20 Planned  
+**Hosting & Runtime Budget:** ₹0 / month (Local Docker + Supabase CLI for Dev -> Static SPA on Cloudflare Pages + Single Forma Supabase Free-Tier Project for Prod + User Google Drive)
 
 ---
 
@@ -52,11 +52,10 @@ Static assets deploy to **Cloudflare Pages** (unlimited bandwidth on the free ti
 | `vitest`, `jsdom`, `@testing-library/*`   | `Vitest 5.1.x`, `RTL 16.3.x` | Unit & component testing                                       | Vitest v5 supports Vite 8; `@testing-library/jest-dom@8.0.0` targets Vitest 5 cleanly.                                                                                  |
 | `eslint`, `typescript-eslint`, `prettier` | `ESLint 10`, `Prettier 3.10` | Linting & formatting                                           | Flat config (`eslint.config.js`) + `eslint-config-prettier` prevents lint/format rule conflicts.                                                                        |
 
-### 2.2 Deferred to Subsequent Phases
+### 2.2 Added in Phase 2A & Deferred to Subsequent Phases
 
-To avoid premature bloat in Phase 0, feature libraries are installed strictly in the phase that introduces them:
-
-- **Phase 2:** `@supabase/supabase-js`, `zod`
+- **Phase 2A (Installed):** `supabase` (`^3.8.0` `devDependency`) — project-local CLI driving local PostgreSQL 17, Auth, Storage, Mailpit, and Studio inside isolated Docker containers (`project_id: "forma-local"`, configured in `supabase/config.jsonc`).
+- **Phase 2B+ (Next):** `@supabase/supabase-js`, `zod` (frontend Supabase client, typed queries, Auth flows, and initial PostgreSQL schema migrations).
 - **Phase 3–4:** `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `dnd-kit`
 - **Phase 5:** `pdf-lib`, `tesseract.js`, lazy-loaded `opencv.js`
 - **Phase 8:** `pdfjs-dist`

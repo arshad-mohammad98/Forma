@@ -92,3 +92,21 @@ A running engineering journal documenting technologies, tooling patterns, and ar
 3. **WCAG 2.2 AA Accessibility & Production Bundle Verification**
    - Installed `axe-core` (`devDependency`) and verified automated accessibility scans across desktop, mobile, and dialog overlays alongside `200%` zoom, `320px` reflow, and `vite preview` production verification (`/__preview` excluded and returning `Page not found` in production).
    - Documented authentication, RLS, storage, and account-scoping prerequisites in `docs/PHASE_2_READINESS.md`.
+
+---
+
+## Phase 2A — Local Backend Infrastructure & Supabase CLI (2026-12-28)
+
+### Technologies & Concepts Introduced
+
+1. **Docker Images, Containers, Volumes & Isolated Networks**
+   - Adopted a local-first Docker architecture (`forma-local`) where Supabase services (Postgres 17, PostgREST, GoTrue Auth, Storage, Realtime, Studio, Mailpit) run inside reproducible containers wired over a project-isolated bridge network with persistent volumes rather than polluting the Windows host OS.
+
+2. **Project-Local Supabase CLI (`supabase` `devDependency`)**
+   - Installed `supabase` locally in `devDependencies` (not globally) and initialized `supabase/config.jsonc`, `supabase/migrations/`, `supabase/tests/`, and `supabase/seed.sql` using `npx supabase init`, keeping port mappings bound to `127.0.0.1` without touching any unrelated project.
+
+3. **Client-Safe vs. Server-Only Keys & Environment Separation**
+   - Configured `.env.example` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (with compatibility notes for `VITE_SUPABASE_ANON_KEY`), strictly segregating client-safe keys from secret keys (`SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, DB credentials) and separating local Docker development from a future single cloud production project.
+
+4. **Developer Experience & Safety Documentation**
+   - Added `db:start`, `db:stop`, and `db:status` scripts in `package.json`, created `docs/LOCAL_DEVELOPMENT.md`, and updated `docs/PHASE_2_READINESS.md` and `docs/ARCHITECTURE.md`.

@@ -1,38 +1,35 @@
 # Phase 2 Readiness — Authentication & Database Plan
 
-**Status:** Planning & Architecture Review Only (Phase 1C — not yet implemented)  
-**Target Stack:** Supabase Auth + Supabase PostgreSQL + Private Supabase Storage (₹0/month Free Tier)
+**Status:** Phase 2A Local Tooling Initialised (Phase 2B Auth & Schema Next)  
+**Target Stack:** Local Docker + Supabase CLI (Dev) -> One Separate Forma Supabase Cloud Project (Prod, ₹0/month Free Tier)
 
 ---
 
-## 1. Personal-Use Access Model
+## 1. Personal-Use Access Model & Project Isolation
 
-Forma is a private single-owner personal learning workspace—not an open public multi-tenant SaaS product. Unrestricted public registration is therefore **inappropriate** for production:
+Forma is a private single-owner personal learning workspace—not an open public multi-tenant SaaS product. Unrestricted public registration is **inappropriate** for production:
 
-- **Recommended approach:** Disable arbitrary self-signup (`Enable sign ups = OFF` in Supabase Auth settings after initial account creation, or restrict signups with an explicit email allowlist / Postgres `before_user_created` Auth hook).
-- Require confirmed email verification (`Confirm email = ON`) before granting workspace sessions.
+- **One Dedicated Production Cloud Project:** Forma uses **Docker + Supabase CLI locally** for all daily backend engineering and **one separate Forma Supabase Cloud project** in production later. Never create multiple unnecessary cloud projects and never connect to or reuse environment credentials from unrelated projects (such as CampusGuard).
+- **Single-Owner Restriction in Production:** Disable arbitrary self-signup (`Enable sign ups = OFF` in Supabase Auth settings after initial owner account creation, or restrict signups with an explicit email allowlist / Postgres `before_user_created` Auth hook).
+- Require confirmed email verification (`Confirm email = ON`) in production before granting workspace sessions (while local Mailpit captures confirmation links at `http://127.0.0.1:54324` during development).
 
 ---
 
-## 2. Required Supabase Project Configuration
+## 2. Environment Setup Overview
 
-1. Create dedicated development and production Supabase projects (never point local tests at production data).
-2. Enable **Email + Password** authentication (plus optional Magic Link / OTP).
-3. Configure **Site URL** and **Redirect URLs** in Supabase Auth -> URL Configuration:
-   - Development: `http://localhost:5173/**`
-   - Production: `https://<your-pages-domain>/**`
-4. Keep **Row-Level Security (RLS)** enabled on every table in `public` and every storage bucket rule before inserting user data.
-5. Configure the private storage bucket `forma-user-files` (`Public = false`, MIME allowlist, per-file size limit).
+1. **Local Development (Phase 2A+):** Run the isolated Docker stack (`project_id: "forma-local"`) via `npm run db:start` (`127.0.0.1:54321–54324`, Postgres 17). No cloud quotas or billing are touched during schema iteration.
+2. **Production Cloud Project (Later Deployment Phase):** Create **one** dedicated Forma Supabase project (`forma-prod`), configure **Site URL** and **Redirect URLs** to the Cloudflare Pages domain (`https://<your-pages-domain>/**`), enforce strict RLS on all `public` tables, and configure the private storage bucket `forma-user-files` (`Public = false`).
 
 ---
 
 ## 3. Environment Variables & Secrets Separation
 
-| Variable                    | Visibility                                   | Environment                                 | Purpose                                               |
-| --------------------------- | -------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- |
-| `VITE_SUPABASE_URL`         | Public-safe client config                    | `.env.local` (dev), Cloudflare Pages (prod) | Supabase project REST/Auth endpoint                   |
-| `VITE_SUPABASE_ANON_KEY`    | Public-safe client config (protected by RLS) | `.env.local` (dev), Cloudflare Pages (prod) | Browser client initialization                         |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Strictly server/CLI only**                 | Local migration scripts or private CI only  | Never prefixed with `VITE_`; never shipped to browser |
+| Variable                                    | Visibility                                   | Environment                                 | Purpose                                                                      |
+| ------------------------------------------- | -------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`                         | Public-safe client config                    | `.env.local` (dev), Cloudflare Pages (prod) | Local API gateway (`http://127.0.0.1:54321`) or production project URL       |
+| `VITE_SUPABASE_PUBLISHABLE_KEY`             | Public-safe client config (protected by RLS) | `.env.local` (dev), Cloudflare Pages (prod) | Modern Supabase browser publishable key (`sb_publishable_...`)               |
+| `VITE_SUPABASE_ANON_KEY`                    | Public-safe compatibility fallback           | `.env.local` if environment emits JWT anon  | Legacy browser anon key compatibility when publishable key is not emitted    |
+| `SUPABASE_SECRET_KEY` / `_SERVICE_ROLE_KEY` | **Strictly server/CLI only**                 | Local CLI / private CI only                 | Never prefixed with `VITE_`; never shipped to browser or `.env.local` client |
 
 ---
 
@@ -85,9 +82,9 @@ Forma is a private single-owner personal learning workspace—not an open public
 
 ---
 
-## 9. Manual Setup Checklist Before Phase 2 Coding
+## 9. Setup Sequence for Phase 2B+
 
-1. Create two Supabase projects (`forma-dev` and `forma-prod`).
-2. Copy `.env.example` to `.env.local` and populate `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from `forma-dev`.
-3. Configure Auth email confirmation, redirect URLs, and personal email restriction / disabled public signups in Supabase Dashboard.
-4. Install Phase 2 packages (`@supabase/supabase-js`, `zod`) and initialize local migration tooling (`supabase init`).
+1. Ensure Docker Desktop is running and run `npm run db:start` inside Forma (`project_id: "forma-local"`).
+2. Copy `.env.example` to `.env.local` and populate `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from `npm run db:status`.
+3. Install `@supabase/supabase-js` and `zod` cleanly in Phase 2B and write reviewed SQL migrations inside `supabase/migrations/`.
+4. Create **one** separate Forma Supabase Cloud project (`forma-prod`) only when preparing remote deployment, never touching unrelated projects.

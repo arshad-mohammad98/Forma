@@ -11,6 +11,10 @@ coverage/
 .env.local
 .env.*.local
 
+# Supabase temporary runtime files (complementing supabase/.gitignore)
+supabase/.branches/
+supabase/.temp/
+
 # Logs
 logs/
 *.log
