@@ -94,19 +94,25 @@ export function WorkspaceHeader({
 
       {/* Toolbar actions */}
       <div className="flex shrink-0 items-center gap-1">
-        <button
-          ref={searchTriggerRef}
-          type="button"
-          onClick={(event) => onOpenSearch(event.currentTarget)}
-          aria-label="Search workspace pages"
-          className="text-text-secondary hover:bg-bg-hover hover:text-text-primary focus-visible:ring-accent-primary md:border-border md:bg-bg-surface md:hover:border-border-strong inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-md)] px-2 text-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none md:min-h-8 md:min-w-0 md:border md:px-2.5"
-        >
-          <Search className="h-[17px] w-[17px] shrink-0" strokeWidth={1.65} aria-hidden="true" />
-          <span className="hidden text-[13px] md:inline">Search</span>
-          <kbd className="border-border bg-bg-sidebar text-text-secondary hidden rounded-[var(--radius-sm)] border px-1.5 py-0.5 font-mono text-[11px] leading-none md:inline-block">
+        <div className="relative flex items-center">
+          <button
+            ref={searchTriggerRef}
+            type="button"
+            onClick={(event) => onOpenSearch(event.currentTarget)}
+            aria-label="Search workspace pages"
+            aria-keyshortcuts="Control+K"
+            className="text-text-secondary hover:bg-bg-hover hover:text-text-primary focus-visible:ring-accent-primary md:border-border md:bg-bg-surface md:hover:border-border-strong inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-md)] px-2 text-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset md:min-h-8 md:min-w-0 md:border md:pr-[66px] md:pl-2.5 md:focus-visible:ring-offset-0"
+          >
+            <Search className="h-[17px] w-[17px] shrink-0" strokeWidth={1.65} aria-hidden="true" />
+            <span className="hidden text-[13px] md:inline">Search</span>
+          </button>
+          <kbd
+            aria-hidden="true"
+            className="border-border bg-bg-sidebar text-text-secondary pointer-events-none absolute right-1.5 hidden rounded-[var(--radius-sm)] border px-1.5 py-0.5 font-mono text-[11px] leading-none md:inline-block"
+          >
             Ctrl K
           </kbd>
-        </button>
+        </div>
 
         <button
           ref={mobileMenuTriggerRef}
@@ -115,7 +121,7 @@ export function WorkspaceHeader({
           aria-controls={mobileDrawerId}
           aria-label="Open navigation menu"
           onClick={(event) => onOpenMobileDrawer(event.currentTarget)}
-          className="text-text-primary hover:bg-bg-hover focus-visible:ring-accent-primary inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-md)] transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none md:hidden"
+          className="text-text-primary hover:bg-bg-hover focus-visible:ring-accent-primary inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-md)] transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset md:hidden"
         >
           <Menu className="h-[18px] w-[18px]" strokeWidth={1.65} aria-hidden="true" />
         </button>

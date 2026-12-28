@@ -4,6 +4,7 @@ import { useModalOverlay } from '@/hooks/useModalOverlay';
 import { cn } from '@/utils/cn';
 
 export type SheetSide = 'bottom' | 'right' | 'left';
+export type SheetSurface = 'sidebar' | 'raised';
 
 interface SheetProps {
   readonly open: boolean;
@@ -11,6 +12,7 @@ interface SheetProps {
   readonly title: string;
   readonly srOnlyTitle?: boolean;
   readonly side?: SheetSide;
+  readonly surface?: SheetSurface;
   readonly headerSlot?: ReactNode;
   readonly initialFocusRef?: RefObject<HTMLElement | null>;
   readonly returnFocusRef?: RefObject<HTMLElement | null>;
@@ -41,6 +43,7 @@ export function Sheet({
   title,
   srOnlyTitle = false,
   side = 'bottom',
+  surface = 'sidebar',
   headerSlot,
   initialFocusRef,
   returnFocusRef,
@@ -81,7 +84,8 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'bg-bg-sidebar relative z-10 flex flex-col transition-transform duration-150',
+          surface === 'raised' ? 'bg-bg-surface' : 'bg-bg-sidebar',
+          'relative z-10 flex flex-col transition-transform duration-150',
           layout.panel,
           className,
         )}

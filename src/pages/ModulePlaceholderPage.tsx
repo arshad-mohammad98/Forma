@@ -24,7 +24,7 @@ export function ModulePlaceholderPage({ route }: ModulePlaceholderPageProps) {
         actions={
           canPin ? (
             <Button
-              variant="secondary"
+              variant="ghost"
               size="sm"
               aria-pressed={pinned}
               onClick={() => togglePin(route.id)}
@@ -44,7 +44,7 @@ export function ModulePlaceholderPage({ route }: ModulePlaceholderPageProps) {
                 )
               }
             >
-              {pinned ? 'Pinned' : 'Pin to Home'}
+              {pinned ? 'In Quick access' : 'Pin to Quick access'}
             </Button>
           ) : null
         }

@@ -25,8 +25,13 @@ export interface WorkspaceOutletContext {
   readonly recentDestinations: readonly RecentWorkspaceDestination[];
   readonly clearRecentHistory: () => void;
   readonly pinnedRoutes: readonly WorkspaceRouteItem[];
+  readonly isCustomized: boolean;
   readonly isPinned: (routeId: string) => boolean;
   readonly togglePin: (routeId: string) => void;
+  readonly addShortcut: (routeId: string) => void;
+  readonly removeShortcut: (routeId: string) => void;
+  readonly moveShortcut: (routeId: string, direction: 'up' | 'down') => void;
+  readonly restoreDefaultShortcuts: () => void;
   readonly openNavigationSearch: (trigger?: HTMLElement | null) => void;
 }
 
@@ -57,7 +62,16 @@ export function AppShell() {
   };
 
   const { recentVisits, recordRouteVisit, clearHistory } = useNavigationHistory();
-  const { pinnedIds, isPinned, togglePin } = usePinnedDestinations();
+  const {
+    pinnedIds,
+    isCustomized,
+    isPinned,
+    togglePin,
+    addShortcut,
+    removeShortcut,
+    moveShortcut,
+    restoreDefaults,
+  } = usePinnedDestinations();
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -208,8 +222,13 @@ export function AppShell() {
                     recentDestinations,
                     clearRecentHistory: clearHistory,
                     pinnedRoutes,
+                    isCustomized,
                     isPinned,
                     togglePin,
+                    addShortcut,
+                    removeShortcut,
+                    moveShortcut,
+                    restoreDefaultShortcuts: restoreDefaults,
                     openNavigationSearch,
                   } satisfies WorkspaceOutletContext
                 }

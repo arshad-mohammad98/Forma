@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   appendRecentVisit,
   MAX_RECENT_VISITS,
@@ -7,14 +7,15 @@ import {
   validateRecentVisits,
 } from '@/hooks/useNavigationHistory';
 import {
-  togglePinnedId,
+  DEFAULT_QUICK_ACCESS_IDS,
   usePinnedDestinations,
   validatePinnedRouteIds,
 } from '@/hooks/usePinnedDestinations';
 
-describe('navigation history and pinned destination persistence', () => {
+describe('navigation history and quick access shortcut persistence', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    vi.restoreAllMocks();
   });
 
   it('deduplicates, orders most-recent-first, excludes disallowed routes, and caps at 5 items', () => {
@@ -67,26 +68,84 @@ describe('navigation history and pinned destination persistence', () => {
     expect(window.localStorage.getItem('forma.recent-routes.local')).toBeNull();
   });
 
-  it('pins, unpins, persists, and recovers from corrupted pinned localStorage', () => {
-    window.localStorage.setItem('forma.pinned-routes.local', '["home","invalid",123,"library"]');
+  it('provides defaults when uncustomized and migrates legacy pinned routes cleanly', () => {
+    const fresh = renderHook(() => usePinnedDestinations());
+    expect(fresh.result.current.pinnedIds).toEqual([...DEFAULT_QUICK_ACCESS_IDS]);
+    expect(fresh.result.current.isCustomized).toBe(false);
+    fresh.unmount();
+
+    window.localStorage.clear();
+    window.localStorage.setItem(
+      'forma.pinned-routes.local',
+      '["home","invalid",123,"library","notes"]',
+    );
     expect(validatePinnedRouteIds({ broken: true })).toBeNull();
-    expect(togglePinnedId([], 'home')).toEqual([]);
 
+    const migrated = renderHook(() => usePinnedDestinations());
+    expect(migrated.result.current.pinnedIds).toEqual(['library', 'notes']);
+    expect(migrated.result.current.isCustomized).toBe(true);
+    expect(window.localStorage.getItem('forma.quick-access.local')).toContain('"library","notes"');
+  });
+
+  it('supports adding, reordering, removing all shortcuts, and restoring defaults', () => {
     const { result, unmount } = renderHook(() => usePinnedDestinations());
-    expect(result.current.pinnedIds).toEqual(['library']);
 
     act(() => {
-      result.current.togglePin('folders');
+      result.current.addShortcut('notes');
     });
-    expect(result.current.pinnedIds).toEqual(['library', 'folders']);
+    expect(result.current.pinnedIds).toEqual(['inbox', 'folders', 'library', 'goals', 'notes']);
+    expect(result.current.isCustomized).toBe(true);
 
+    act(() => {
+      result.current.moveShortcut('notes', 'up');
+    });
+    expect(result.current.pinnedIds).toEqual(['inbox', 'folders', 'library', 'notes', 'goals']);
+
+    act(() => {
+      result.current.moveShortcut('inbox', 'down');
+    });
+    expect(result.current.pinnedIds).toEqual(['folders', 'inbox', 'library', 'notes', 'goals']);
+
+    // Remove every shortcut intentionally
+    act(() => {
+      for (const id of [...result.current.pinnedIds]) {
+        result.current.removeShortcut(id);
+      }
+    });
+    expect(result.current.pinnedIds).toEqual([]);
+    expect(result.current.isCustomized).toBe(true);
     unmount();
+
+    // Reloading preserves intentionally empty state instead of resetting to defaults
     const reloaded = renderHook(() => usePinnedDestinations());
-    expect(reloaded.result.current.pinnedIds).toEqual(['library', 'folders']);
+    expect(reloaded.result.current.pinnedIds).toEqual([]);
+    expect(reloaded.result.current.isCustomized).toBe(true);
 
     act(() => {
-      reloaded.result.current.togglePin('library');
+      reloaded.result.current.restoreDefaults();
     });
-    expect(reloaded.result.current.pinnedIds).toEqual(['folders']);
+    expect(reloaded.result.current.pinnedIds).toEqual([...DEFAULT_QUICK_ACCESS_IDS]);
+    expect(reloaded.result.current.isCustomized).toBe(false);
+  });
+
+  it('does not crash when localStorage throws SecurityError or returns corrupted v2 JSON', () => {
+    window.localStorage.setItem('forma.quick-access.local', '{corrupted-v2');
+    const corrupted = renderHook(() => usePinnedDestinations());
+    expect(corrupted.result.current.pinnedIds).toEqual([...DEFAULT_QUICK_ACCESS_IDS]);
+    corrupted.unmount();
+
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('Storage disabled');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('Storage disabled');
+    });
+
+    const locked = renderHook(() => usePinnedDestinations());
+    expect(locked.result.current.pinnedIds).toEqual([...DEFAULT_QUICK_ACCESS_IDS]);
+    act(() => {
+      locked.result.current.togglePin('notes');
+    });
+    expect(locked.result.current.pinnedIds).toContain('notes');
   });
 });

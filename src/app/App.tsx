@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { WORKSPACE_ROUTES } from '@/app/navigation';
 import { AppShell } from '@/components/layout/AppShell';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { HomePage } from '@/pages/HomePage';
 import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
@@ -15,7 +14,13 @@ const LazyComponentPreviewPage = import.meta.env.DEV
     )
   : null;
 
-export function AppRoutes() {
+interface AppRoutesProps {
+  readonly includePreviewRoute?: boolean;
+}
+
+export function AppRoutes({
+  includePreviewRoute = Boolean(LazyComponentPreviewPage),
+}: AppRoutesProps = {}) {
   return (
     <Routes>
       <Route element={<AppShell />}>
@@ -27,11 +32,11 @@ export function AppRoutes() {
             element={<ModulePlaceholderPage route={route} />}
           />
         ))}
-        {LazyComponentPreviewPage ? (
+        {includePreviewRoute && LazyComponentPreviewPage ? (
           <Route
             path="/__preview"
             element={
-              <Suspense fallback={<Skeleton className="h-32 w-full" />}>
+              <Suspense fallback={null}>
                 <LazyComponentPreviewPage />
               </Suspense>
             }

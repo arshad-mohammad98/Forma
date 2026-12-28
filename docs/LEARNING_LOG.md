@@ -74,3 +74,21 @@ A running engineering journal documenting technologies, tooling patterns, and ar
 3. **Real Local Navigation History, Pinned Destinations & Search Ranking**
    - Added `src/lib/storage.ts` (corrupted-JSON safe wrappers + account-scoped key builders), `useNavigationHistory` (deduplicated, ordered, capped at 5 eligible routes), `usePinnedDestinations`, and multi-tier `rankWorkspaceRoutes` for predictable `Ctrl + K` command-palette ranking.
    - Replaced Phase 1A placeholder documentation on `HomePage` with a time-aware greeting (`Good morning` / `Good afternoon` / `Good evening`), local date, quick shortcuts, real recent visits, and pinned routes.
+
+---
+
+## Phase 1C — Visual Refinement, Accessibility & Production Audit (2026-12-28)
+
+### Technologies & Patterns Introduced
+
+1. **Unified Personalised Quick Access & Non-Destructive `localStorage` Migration**
+   - Consolidated `Quick access` and `Pinned` into a single editable shortcut collection (`forma.quick-access.<scope>`) supporting add, remove, reorder, and `Restore defaults`.
+   - Added automatic one-time migration from Phase 1B `forma.pinned-routes.<scope>` while distinguishing a new user (`customized: false`) from an intentionally cleared state (`customized: true, routeIds: []`).
+
+2. **Contextual Zero-Shift Actions & Borderless Lists**
+   - Replaced permanent row pin icons on `HomePage` with contextual desktop hover/focus-within controls inside a fixed-width slot (`w-9`) to prevent layout shifts, paired with an accessible Dialog/Bottom Sheet editor for mobile and keyboard users.
+   - Styled `Recently visited` as a borderless divider-separated list directly on `#FCFCFA` to avoid card fatigue.
+
+3. **WCAG 2.2 AA Accessibility & Production Bundle Verification**
+   - Installed `axe-core` (`devDependency`) and verified automated accessibility scans across desktop, mobile, and dialog overlays alongside `200%` zoom, `320px` reflow, and `vite preview` production verification (`/__preview` excluded and returning `Page not found` in production).
+   - Documented authentication, RLS, storage, and account-scoping prerequisites in `docs/PHASE_2_READINESS.md`.

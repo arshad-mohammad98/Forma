@@ -1,5 +1,5 @@
 import { CornerDownLeft, Search, X } from 'lucide-react';
-import { useId, useMemo, useRef, useState, type RefObject } from 'react';
+import { Fragment, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import { useNavigate } from 'react-router';
 import { WORKSPACE_ROUTES } from '@/app/navigation';
 import { Dialog } from '@/components/ui/Dialog';
@@ -129,7 +129,7 @@ export function NavigationSearch({
         ) : null}
         <button
           type="button"
-          aria-label="Close page search"
+          aria-label="Esc, close page search"
           onClick={() => handleClose(true)}
           className="border-border bg-bg-sidebar text-text-secondary hover:bg-bg-hover hover:text-text-primary focus-visible:ring-accent-primary inline-flex h-7 shrink-0 items-center rounded-[var(--radius-sm)] border px-1.5 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
@@ -137,44 +137,50 @@ export function NavigationSearch({
         </button>
       </div>
 
-      <ul
-        id={listId}
-        role="listbox"
-        aria-label="Workspace destinations"
-        className="max-h-[360px] overflow-y-auto p-1.5"
-      >
-        {orderedResults.length === 0 ? (
-          <li className="px-4 py-8 text-center">
-            <p className="text-text-primary text-sm font-medium">No matching pages</p>
-            <p className="text-text-secondary mt-1 text-xs">
-              Try a destination name such as Inbox, Folders, Library, or Goals.
-            </p>
-          </li>
-        ) : (
-          orderedResults.map((route, index) => {
+      {orderedResults.length === 0 ? (
+        <div className="max-h-[360px] overflow-y-auto px-4 py-8 text-center">
+          <p className="text-text-primary text-sm font-medium">No matching pages</p>
+          <p className="text-text-secondary mt-1 text-xs">
+            Try a destination name such as Inbox, Folders, Library, or Goals.
+          </p>
+        </div>
+      ) : (
+        <div
+          id={listId}
+          role="listbox"
+          aria-label="Workspace destinations"
+          className="max-h-[360px] overflow-y-auto p-1.5"
+        >
+          {orderedResults.map((route, index) => {
             const Icon = route.icon;
             const isSelected = index === safeActiveIndex;
             const showRecentHeader = recentSplitIndex > 0 && index === 0;
             const showAllHeader = recentSplitIndex > 0 && index === recentSplitIndex;
 
             return (
-              <li
-                key={route.id}
-                id={`${listId}-${route.id}`}
-                role="option"
-                aria-selected={isSelected}
-              >
+              <Fragment key={route.id}>
                 {showRecentHeader ? (
-                  <p className="text-text-secondary px-3 pt-1.5 pb-1 text-xs font-medium">Recent</p>
+                  <div
+                    role="presentation"
+                    className="text-text-secondary px-3 pt-1.5 pb-1 text-xs font-medium"
+                  >
+                    Recent
+                  </div>
                 ) : null}
                 {showAllHeader ? (
-                  <p className="border-border text-text-secondary mt-1 border-t px-3 pt-2 pb-1 text-xs font-medium">
+                  <div
+                    role="presentation"
+                    className="border-border text-text-secondary mt-1 border-t px-3 pt-2 pb-1 text-xs font-medium"
+                  >
                     All destinations
-                  </p>
+                  </div>
                 ) : null}
 
                 <button
+                  id={`${listId}-${route.id}`}
                   type="button"
+                  role="option"
+                  aria-selected={isSelected}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => handleSelectPath(route.path)}
                   className={cn(
@@ -211,11 +217,11 @@ export function NavigationSearch({
                     ) : null}
                   </span>
                 </button>
-              </li>
+              </Fragment>
             );
-          })
-        )}
-      </ul>
+          })}
+        </div>
+      )}
 
       <div className="border-border bg-bg-sidebar text-text-secondary flex items-center justify-between border-t px-3.5 py-2 text-xs">
         <span>Navigate between pages</span>
